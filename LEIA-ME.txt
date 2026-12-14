@@ -1,0 +1,58 @@
+MEDIA DOWNLOADER 3.0 — WINDOWS
+==============================
+
+O QUE E
+-------
+Um aplicativo desktop com interface escura inspirada nas referências enviadas:
+preto, laranja, branco e detalhes em verde-lima.
+
+RECURSOS
+--------
+- MP4 compatível (prioriza vídeo H.264/AVC)
+- MP4 com melhor qualidade disponível (pode usar AV1/VP9, conforme a fonte)
+- MP3 em 192 kbps
+- Seleção de qualidade máxima: Melhor disponível, 1080p, 720p, 480p e 360p
+- Barra de progresso, velocidade e tempo restante estimado
+- Escolha da pasta de destino, cancelar e abrir pasta
+- Histórico local dos últimos downloads
+- FFmpeg empacotado no executável gerado pelo script
+
+COMO GERAR O EXECUTAVEL
+-----------------------
+1. Em um computador Windows 10/11 de 64 bits, instale Python 3.11 ou superior:
+   https://www.python.org/downloads/
+   Durante a instalação, marque "Add Python to PATH".
+2. Extraia esta pasta em um local de sua preferência.
+3. Dê dois cliques em BUILD_EXE.bat.
+4. Aguarde o processo. Ele instala as ferramentas de compilação e baixa os
+   executáveis do FFmpeg. É necessária conexão com a internet nessa etapa.
+5. Ao final, o programa estará em:
+   dist\MediaDownloader.exe
+6. Dê dois cliques em MediaDownloader.exe para abrir o aplicativo.
+
+O computador que APENAS EXECUTAR o MediaDownloader.exe não precisa ter Python,
+yt-dlp ou FFmpeg instalados. O executável é gerado no computador Windows pelo
+PyInstaller; este pacote não contém um .exe pré-compilado.
+
+OBSERVAÇÕES
+-----------
+- O modo MP4 compatível seleciona vídeo H.264/AVC quando a fonte disponibiliza.
+  Se a fonte não oferecer uma faixa H.264 apropriada, o programa poderá informar
+  que não encontrou formato compatível; escolha MP4 melhor qualidade nesse caso.
+- MP4 melhor qualidade pode usar AV1 ou VP9. O VLC costuma reproduzir esses codecs.
+- O histórico fica no perfil local do usuário, em AppData\Local\MediaDownloader.
+- Use o aplicativo apenas para conteúdos próprios, licenciados, de domínio público
+  ou cujo download tenha sido autorizado. Respeite os direitos autorais e os termos
+  aplicáveis da plataforma.
+
+MODO DESENVOLVIMENTO (OPCIONAL)
+-------------------------------
+Abra o terminal nesta pasta e execute:
+  python -m pip install -r requirements-dev.txt
+  python media_downloader_v3.py
+
+FONTES DOS COMPONENTES DE BUILD
+-------------------------------
+PyInstaller: https://pyinstaller.org/
+FFmpeg Windows Essentials: https://www.gyan.dev/ffmpeg/builds/
+yt-dlp: https://github.com/yt-dlp/yt-dlp
